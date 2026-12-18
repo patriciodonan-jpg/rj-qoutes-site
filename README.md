@@ -49,3 +49,11 @@ ngrok http 3000
 ```
 
 ngrok prints a public https link. It stops working when you close the terminal.
+
+## Follower quote form (Supabase)
+
+- The form is the "Add your own" section near the bottom of `index.html`.
+- `api/submit.js` saves each quote to the Supabase table `submissions`.
+- `/admin` (the file `admin.html`) is your password-protected page for reading and downloading the quotes as a CSV file.
+- `supabase-setup.sql` creates the table. Run it once in Supabase, SQL Editor.
+- Vercel settings used: `SUPABASE_URL` (or `NEXT_PUBLIC_SUPABASE_URL`), `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_PASSWORD`. Changing a setting needs a redeploy.

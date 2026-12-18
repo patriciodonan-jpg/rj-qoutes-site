@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quote submissions · R.J QUOTES</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>
+  :root { --black:#0b0b0f; --coal:#17171d; --pink:#ff5ea8; --white:#fff; --mist:#bdb0b9; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--white); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 24px 16px 60px; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0 0 6px; }
+  h1 span { color: var(--pink); }
+  p { color: var(--mist); margin: 0 0 20px; }
+  .box { background: var(--coal); border: 1px solid rgba(255,255,255,.14); padding: 20px; }
+  label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  input { width: 100%; padding: 14px; font: inherit; background: var(--black); color: var(--white); border: 2px solid rgba(255,255,255,.26); }
+  input:focus { outline: none; border-color: var(--pink); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+  button { font: 800 .95rem/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; padding: 14px 20px; border: 2px solid var(--pink); background: transparent; color: var(--white); }
+  button.solid { background: var(--pink); color: var(--black); }
+  button:disabled { opacity: .5; cursor: wait; }
+  #msg { min-height: 1.5em; margin-top: 14px; color: var(--mist); }
+  #msg.err { color: #ff8fb8; }
+  #list { margin-top: 28px; display: grid; gap: 22px; }
+  h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--pink); text-transform: uppercase; letter-spacing: .08em; }
+  .q { background: var(--coal); border-left: 4px solid var(--pink); padding: 12px 14px; margin-bottom: 8px; overflow-wrap: anywhere; }
+  .q small { display: block; color: var(--mist); margin-top: 4px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quote <span>submissions</span></h1>
+  <p>Only you should have this page. Enter your admin password to see what followers sent.</p>
+  <form id="f" class="box">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="row">
+      <button class="solid" type="submit" id="show">Show submissions</button>
+      <button type="button" id="dl" disabled>Download CSV</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </form>
+  <div id="list"></div>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('f'), pw = document.getElementById('pw'), msg = document.getElementById('msg');
+  var show = document.getElementById('show'), dl = document.getElementById('dl'), list = document.getElementById('list');
+  function say(t, err) { msg.textContent = t; msg.className = err ? 'err' : ''; }
+  function call(format) {
+    return fetch('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value, format: format }) });
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    show.disabled = true; say('Loading…');
+    call('json').then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { say(res.d.error || 'Something went wrong.', true); return; }
+        var rows = res.d.rows || [];
+        say(rows.length + (rows.length === 1 ? ' submission' : ' submissions') + ' saved.');
+        dl.disabled = false;
+        list.textContent = '';
+        var groups = {};
+        rows.forEach(function (x) { (groups[x.idea] = groups[x.idea] || []).push(x); });
+        Object.keys(groups).forEach(function (name) {
+          var sec = document.createElement('section'), h = document.createElement('h2');
+          h.textContent = name + ' (' + groups[name].length + ')'; sec.appendChild(h);
+          groups[name].forEach(function (x) {
+            var q = document.createElement('div'); q.className = 'q';
+            q.appendChild(document.createTextNode(x.quote));
+            var s = document.createElement('small');
+            s.textContent = '@' + x.handle + ' · ' + String(x.created_at).replace('T', ' ').slice(0, 16) + ' UTC';
+            q.appendChild(s); sec.appendChild(q);
+          });
+          list.appendChild(sec);
+        });
+      })
+      .catch(function () { say('Could not reach the site.', true); })
+      .finally(function () { show.disabled = false; });
+  });
+  dl.addEventListener('click', function () {
+    dl.disabled = true; say('Preparing the file…');
+    call('csv').then(function (r) {
+      if (!r.ok) return r.json().then(function (d) { throw new Error(d.error || 'Download failed.'); });
+      var name = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
+      return r.blob().then(function (b) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = name ? name[1] : 'quote-submissions.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        say('Downloaded.');
+      });
+    }).catch(function (err) { say(err.message, true); }).finally(function () { dl.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -404,4 +404,43 @@
     };
     requestAnimationFrame(frame);
   }
+
+  /* ---------- send-a-quote form ---------- */
+  var qForm = $('#quoteForm');
+  if (qForm) {
+    var qMood = $('#qMood'), qText = $('#qText'), qCount = $('#qCount'), qStatus = $('#qStatus'), qSend = $('#qSend');
+    var ph = document.createElement('option');
+    ph.value = ''; ph.textContent = 'Choose an idea'; ph.disabled = true; ph.selected = true; qMood.appendChild(ph);
+    Object.keys(MOODS).forEach(function (k) {
+      var o = document.createElement('option'); o.value = k; o.textContent = MOODS[k]; qMood.appendChild(o);
+    });
+    qText.addEventListener('input', function () { qCount.textContent = qText.value.length; });
+    var say = function (msg, kind) { qStatus.textContent = msg; qStatus.className = 'status' + (kind ? ' ' + kind : ''); };
+    qForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mood = qMood.value;
+      var quote = qText.value.replace(/\s+/g, ' ').trim();
+      var handle = $('#qHandle').value.trim().replace(/^@/, '');
+      if (!mood) return say('Pick the idea your quote belongs to.', 'err');
+      if (quote.length < 8) return say('Write a little more. Quotes need at least 8 characters.', 'err');
+      if (!/^[A-Za-z0-9._]{2,24}$/.test(handle)) return say('Use your TikTok account name: letters, numbers, dots and underscores only.', 'err');
+      if (!$('#qAgree').checked) return say('Tick the box so I know you follow and agree.', 'err');
+      qSend.disabled = true; say('Sending…');
+      fetch('/api/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mood: mood, quote: quote, handle: handle, agree: true, website: $('#qWeb').value })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
+      }).then(function (res) {
+        if (res.ok) {
+          say('Thank you! Your quote was sent. If I post it, I will mention @' + handle + '.', 'ok');
+          qForm.reset(); qCount.textContent = '0';
+        } else {
+          say(res.d.error || 'Something went wrong. Please try again in a minute.', 'err');
+        }
+      }).catch(function () {
+        say('Could not reach the site. Check your internet and try again.', 'err');
+      }).then(function () { qSend.disabled = false; });
+    });
+  }
 })();

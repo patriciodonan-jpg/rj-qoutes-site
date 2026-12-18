@@ -12,6 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Poppins:wght@400;600;800&display=swap">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,6 +39,7 @@
         <a href="#ignite">Ignite</a>
         <a href="#moment">Random quote</a>
         <a href="#wall">The wall</a>
+        <a href="#share">Send a quote</a>
       </nav>
     </div>
     <div class="hero-grid">
@@ -135,7 +140,44 @@
       <div class="grid" id="grid"></div>
       <div class="more-row">
         <button class="btn" id="more" type="button">Show more quotes</button>
+        <a class="btn solid" href="#share">Add your own quote</a>
       </div>
+    </div>
+  </section>
+  <section class="share" id="share">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Add your<br>own</h2>
+        <p>Followers can send a quote for any idea above. I read every one and may post yours and mention you.</p>
+      </div>
+      <form class="qform" id="quoteForm" novalidate data-reveal>
+        <div class="field">
+          <label for="qMood">Which idea is it for?</label>
+          <select id="qMood" name="mood" required></select>
+        </div>
+        <div class="field">
+          <label for="qHandle">Your TikTok account name</label>
+          <input id="qHandle" name="handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname" maxlength="25" required>
+          <span class="hint">So I can mention you if I post it.</span>
+        </div>
+        <div class="field wide">
+          <label for="qText">Your quote</label>
+          <textarea id="qText" name="quote" rows="4" maxlength="280" placeholder="Short and strong. Make it something people can relate to." required></textarea>
+          <span class="hint"><span id="qCount">0</span> / 280</span>
+        </div>
+        <div class="field hp" aria-hidden="true">
+          <label for="qWeb">Leave this empty</label>
+          <input id="qWeb" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="check wide">
+          <input type="checkbox" id="qAgree" name="agree" required>
+          <span>I follow R.J QUOTES and I treat the posts right. I understand that only followers and people who support the posts are considered, and that my quote and account name will be saved so I can be mentioned.</span>
+        </label>
+        <div class="send wide">
+          <button class="btn solid" type="submit" id="qSend">Send my quote</button>
+          <p class="status" id="qStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 </main>

@@ -254,3 +254,31 @@ h1 .ln:nth-child(2) { animation-delay: .12s; color: var(--pink); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- send a quote form ---------- */
+.share { padding-block: clamp(56px, 9vw, 110px); background: var(--coal); border-top: 4px solid var(--pink); }
+.qform { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; max-width: 860px; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field.wide, .check.wide, .send.wide { grid-column: 1 / -1; }
+.field label { font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.field input, .field select, .field textarea {
+  width: 100%; font: 400 1rem/1.4 var(--f-body); color: var(--white); background: var(--black);
+  border: 2px solid rgba(255, 255, 255, .26); padding: 15px 16px; border-radius: 0; transition: border-color .2s;
+}
+.field select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5ea8' stroke-width='3'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--pink); }
+.field input::placeholder, .field textarea::placeholder { color: rgba(255, 255, 255, .4); }
+.hint { color: var(--mist); font-size: .82rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.check { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; color: var(--mist); font-size: .92rem; line-height: 1.5; }
+.check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--pink); cursor: pointer; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.btn:disabled { opacity: .55; cursor: wait; transform: none; }
+.status { margin: 0; font-weight: 600; min-height: 1.5em; overflow-wrap: anywhere; }
+.status.ok { color: var(--pink); }
+.status.err { color: #ff9ec4; }
+.more-row { gap: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) { .qform { grid-template-columns: 1fr; } }
