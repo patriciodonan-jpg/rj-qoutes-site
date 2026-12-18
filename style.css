@@ -16,9 +16,9 @@ img { max-width: 100%; }
   --ink: #0b0b0f;
   --blush: #ffd3e7;
   --paper: #f8f3f5;
-  --f-display: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-  --f-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-hand: 'Caveat', 'Segoe Script', cursive;
+  --f-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --f-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-hand: 'Permanent Marker', 'Segoe Script', cursive;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
