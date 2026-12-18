@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R.J QUOTES</title>
+<meta name="description" content="Short quotes. Big impact. Level up your mindset daily. Copy, save and share quotes from the R.J QUOTES TikTok account.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="R.J QUOTES">
+<meta property="og:description" content="Short quotes. Big impact. Level up your mindset daily.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="boat" viewBox="0 0 160 150">
+    <rect x="78" y="8" width="4" height="112" fill="#ffffff"/>
+    <path d="M82 8L102 15L82 22Z" fill="#ff5ea8"/>
+    <path d="M74 14V108H22Z" fill="#ffffff"/>
+    <path d="M86 36V108H130Z" fill="#ff5ea8"/>
+    <path d="M14 116H146L126 142H34Z" fill="#2a2a33"/>
+    <rect x="22" y="116" width="116" height="4" fill="#ff5ea8"/>
+  </symbol>
+</svg>
+
+<header class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top"><b></b>R.J Quotes</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#ignite">Ignite</a>
+        <a href="#moment">Random quote</a>
+        <a href="#wall">The wall</a>
+      </nav>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">TikTok · @...rjqoutes</p>
+        <h1 aria-label="R.J QUOTES"><span class="ln">R.J</span><span class="ln">Quotes</span></h1>
+        <div class="bio">
+          <strong>Short quotes. Big impact.
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+          </strong>
+          <span>Level up your mindset daily</span>
+          <span>Follow — don’t miss the next one</span>
+        </div>
+        <div class="actions" id="actions">
+          <a class="btn" href="#wall">Read the quotes</a>
+          <a class="btn" href="#moment">Give me one</a>
+        </div>
+      </div>
+      <div class="emblem-wrap" aria-hidden="true">
+        <div class="bubble">Hi</div>
+        <div class="emblem">
+          <div class="emblem-in">
+            <div class="sun"></div>
+            <svg class="boat" viewBox="0 0 160 150"><use href="#boat"/></svg>
+            <div class="waves w-sea1"></div>
+            <div class="waves w-sea2" style="height:44px;background-size:600px 44px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="waves w-back" aria-hidden="true"></div>
+  <div class="waves w-front" aria-hidden="true"></div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Sail anyway</span><span>Level up your mindset daily</span><span>Short quotes. Big impact.</span><span>Nobody is coming to save you</span>
+    <span>Sail anyway</span><span>Level up your mindset daily</span><span>Short quotes. Big impact.</span><span>Nobody is coming to save you</span>
+  </div>
+</div>
+
+<main>
+  <section class="stats" aria-label="Account numbers">
+    <div class="wrap">
+      <div class="stat-row">
+        <div class="stat" data-reveal><div class="num" data-count="18">18</div><div class="lbl">Following</div></div>
+        <div class="stat" data-reveal data-delay="120"><div class="num" data-count="24">24</div><div class="lbl">Followers</div></div>
+        <div class="stat" data-reveal data-delay="240"><div class="num" data-count="262">262</div><div class="lbl">Likes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ignite" id="ignite" aria-label="Scroll scene: sail anyway">
+    <div class="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="ig-text">
+          <p class="ig-eyebrow">Scroll to light it up</p>
+          <p class="ig-line" id="igLine" aria-label="The sea won't wait till you're ready. Sail anyway."></p>
+          <div class="ig-bar" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="moment" id="moment">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Need one<br>right now?</h2>
+        <p>Pick what you’re going through, then keep flipping. Every card is yours to copy.</p>
+      </div>
+      <div class="filters" id="mChips" role="group" aria-label="Pick a mood for random quotes" data-reveal></div>
+      <div class="deck-wrap" data-reveal>
+        <div class="deck" id="deck" aria-live="polite">
+          <article class="dcard" data-k="0" style="--k:0"><span class="pill"></span><p class="dq"></p></article>
+          <article class="dcard" data-k="1" style="--k:1"><span class="pill"></span><p class="dq"></p></article>
+          <article class="dcard" data-k="2" style="--k:2"><span class="pill"></span><p class="dq"></p></article>
+        </div>
+        <div class="ctl">
+          <button class="btn solid" id="mNext" type="button">Another one</button>
+          <button class="btn" id="mCopy" type="button">Copy it</button>
+        </div>
+        <p class="deck-note">You can also tap the card.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" id="wall">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>The wall</h2>
+        <p>Posts from the account, plus new lines in the same style. Copy any of them or save the ones that hit.</p>
+      </div>
+      <div class="filters" id="fChips" role="group" aria-label="Filter quotes by mood">
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="more-row">
+        <button class="btn" id="more" type="button">Show more quotes</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-end">
+  <div class="wrap">
+    <h2 data-reveal>Short quotes.<br><em>Big impact.</em></h2>
+    <p data-reveal>Level up your mindset daily. Follow so you don’t miss the next one.</p>
+    <p><a class="btn solid" id="footFollow" href="#" hidden target="_blank" rel="noopener">Follow on TikTok</a></p>
+    <p class="fine">Fan-made page for the R.J QUOTES TikTok account. Cards marked “New idea” are fresh lines written in the same style.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
