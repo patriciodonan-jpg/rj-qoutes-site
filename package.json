@@ -1,0 +1,12 @@
+{
+  "name": "rj-quotes-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "R.J QUOTES static site with Vercel functions",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.development.local --env-file-if-exists=.env.local scripts/dev-server.js"
+  }
+}
