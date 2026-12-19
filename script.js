@@ -393,7 +393,7 @@
         if (p.x > W + 24) p.x = -20;
         ctx.save();
         ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = p.pink ? 'rgba(255,94,168,.6)' : 'rgba(255,255,255,.42)';
+        ctx.fillStyle = p.pink ? 'rgba(209,26,108,.5)' : 'rgba(255,122,184,.55)';
         ctx.beginPath();
         ctx.moveTo(0, -p.s);
         ctx.quadraticCurveTo(p.s * 0.9, -p.s * 0.2, 0, p.s);

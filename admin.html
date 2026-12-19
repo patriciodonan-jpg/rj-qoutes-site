@@ -8,23 +8,23 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
-  :root { --black:#0b0b0f; --coal:#17171d; --pink:#ff5ea8; --white:#fff; --mist:#bdb0b9; color-scheme: dark; }
+  :root { --black:#fff7fa; --coal:#ffffff; --pink:#d11a6c; --white:#1b1320; --mist:#5d4a58; color-scheme: light; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--black); color: var(--white); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 24px 16px 60px; }
   main { max-width: 860px; margin: 0 auto; }
   h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0 0 6px; }
   h1 span { color: var(--pink); }
   p { color: var(--mist); margin: 0 0 20px; }
-  .box { background: var(--coal); border: 1px solid rgba(255,255,255,.14); padding: 20px; }
+  .box { background: var(--coal); border: 1px solid #f0c3d6; padding: 20px; }
   label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
-  input { width: 100%; padding: 14px; font: inherit; background: var(--black); color: var(--white); border: 2px solid rgba(255,255,255,.26); }
+  input { width: 100%; padding: 14px; font: inherit; background: var(--black); color: var(--white); border: 2px solid rgba(27,19,32,.25); }
   input:focus { outline: none; border-color: var(--pink); }
   .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
   button { font: 800 .95rem/1 system-ui, -apple-system, 'Segoe UI', sans-serif; cursor: pointer; padding: 14px 20px; border: 2px solid var(--pink); background: transparent; color: var(--white); }
-  button.solid { background: var(--pink); color: var(--black); }
+  button.solid { background: var(--pink); color: #fff; }
   button:disabled { opacity: .5; cursor: wait; }
   #msg { min-height: 1.5em; margin-top: 14px; color: var(--mist); }
-  #msg.err { color: #ff8fb8; }
+  #msg.err { color: #b01258; }
   #list { margin-top: 28px; display: grid; gap: 22px; }
   h2 { font-size: 1.1rem; margin: 0 0 8px; color: var(--pink); text-transform: uppercase; letter-spacing: .08em; }
   .q { background: var(--coal); border-left: 4px solid var(--pink); padding: 12px 14px; margin-bottom: 8px; overflow-wrap: anywhere; }
