@@ -10,7 +10,31 @@
       text: "The flower of friendship blooms even in hell. On the sand where waves come and go. It leaves it's petals as momento. We will make it bloom again someday!" },
     { id: 'p-sea', mood: 'sea', posted: true, text: "The sea won't wait till you're ready. Sail anyway." },
     { id: 'p-save', mood: 'grit', posted: true, text: "Nobody is coming to save you. Good. Now you know who will." },
-    { id: 'p-mem', mood: 'memories', posted: true, special: true, text: "Memories of 2026", sub: "Created for @R.J QUOTES" }
+    { id: 'p-mem', mood: 'memories', posted: true, special: true, text: "Memories of 2026", sub: "Created for @R.J QUOTES" },
+    { id: 'p-n1', mood: 'focus', posted: true, by: "Hayato", text: "When you pick from the only option you have to choose from, can you really call that your own decision?" },
+    { id: 'p-n2', mood: 'grit', posted: true, by: "Marcus Aurelius", text: "The best revenge is not to be like your enemy." },
+    { id: 'p-n3', mood: 'healing', posted: true, by: "Hikigaya", text: "What if... And this is strictly hypothetically... What if you could reload your save data and change your previous decision, like in a game? Would it change your life? The answer is a resounding no..." },
+    { id: 'p-n4', mood: 'worth', posted: true, by: "Ant King", text: "In the hands of an incompetent, power brings nothing but ruin." },
+    { id: 'p-n5', mood: 'memories', posted: true, by: "Hikigaya", text: "You can't do things over in life. One day, curtains will fall on even this pointless little act. And while regretting that they will one day fall..." },
+    { id: 'p-n6', mood: 'dreams', posted: true, by: "Arthur Schopenhauer", text: "Talent hits a target no one else can hit; genius hits a target no one else can see." },
+    { id: 'p-n7', mood: 'grit', posted: true, by: "Crocodile", text: "Being weak is a crime." },
+    { id: 'p-n8', mood: 'healing', posted: true, by: "Hikigaya", text: "The day after a festival is a festival like any other. There are things you can't do over in life. But whether you like it or not, life goes on." },
+    { id: 'p-n9', mood: 'focus', posted: true, by: "Mentality", text: "All causation is mental. So... change your thinking and change your life." },
+    { id: 'p-n10', mood: 'healing', posted: true, by: "Fyodor Dostoevsky", text: "Pain and suffering are always inevitable for a large intelligence and a deep heart." },
+    { id: 'p-n11', mood: 'friendship', posted: true, by: "Hikigaya", text: "Anyone nice to me is nice to others too, but I always find myself on the verge of forgetting that. If the truth is a cruel mistress, then a lie must be a nice girl. And so, niceness is a lie." },
+    { id: 'p-n12', mood: 'worth', posted: true, by: "Franz Kafka", text: "Start with what is right rather than what is acceptable." },
+    { id: 'p-n13', mood: 'worth', posted: true, by: "Plato", text: "Truths are eternal." },
+    { id: 'p-n14', mood: 'grit', posted: true, by: "Shiv", text: "The world only rewards results not efforts." },
+    { id: 'p-n15', mood: 'dreams', posted: true, text: "If wishes could be granted, if desires could be fulfilled, then I wouldn't wish or desire for anything at all. Things that are handed to you on a silver platter are never genuine and never everlasting. And that is why I'll always keep searching." },
+    { id: 'p-n16', mood: 'memories', posted: true, by: "Hikigaya", text: "Youth is a lie. It is nothing but evil. Those who rejoice in youth, deceive themselves and those around them, accepting in full the circumstances that devour them. Even their most disastrous failures are made into testaments of youth, which they inscribe on the first page of memory. In conclusion, I leave you with this..." },
+    { id: 'p-n17', mood: 'worth', posted: true, by: "Henzo", text: "Pride won't fill your belly." },
+    { id: 'p-n18', mood: 'focus', posted: true, by: "Mentality", text: "Be that quiet man in the corner. Alright. You got something to say? That's good. Beneficial. Helpful or properly corrective at the proper mind. Proper time. Then say it. Otherwise, be wise. Alright. Talking all the time about everything to everybody. That's not an indication of the wise." },
+    { id: 'p-n19', mood: 'worth', posted: true, by: "Saveinigo", text: "Learn who you are outside the boxes you've been shrunken into." },
+    { id: 'p-n20', mood: 'grit', posted: true, by: "Assassin", text: "What a momentary misjudgement invites is death." },
+    { id: 'p-n21', mood: 'focus', posted: true, by: "Robert T. Kiyosaki", text: "Money without financial intelligence is money soon gone." },
+    { id: 'p-n22', mood: 'healing', posted: true, by: "Unknown", text: "The attempt to escape from pain creates more pain." },
+    { id: 'p-n23', mood: 'focus', posted: true, by: "Laozi", text: "To the mind that is still, the whole universe surrenders." },
+    { id: 'p-n24', mood: 'sea', posted: true, by: "Aijak", text: "The shadow is not letting the inner giant awaken." }
   ];
 
   var IDEAS = {
@@ -128,7 +152,7 @@
     }
     try { navigator.clipboard.writeText(t).then(done, fb); } catch (e) { fb(); }
   }
-  function cite(q) { return '“' + q.text + '” — R.J QUOTES'; }
+  function cite(q) { return '“' + q.text + '” — ' + (q.by || 'R.J QUOTES'); }
 
   /* ---------- saved quotes (per browser) ---------- */
   var saved = [];
@@ -188,7 +212,7 @@
 
   function makeCard(q) {
     var a = document.createElement('article');
-    a.className = 'card m-' + q.mood + (q.wide ? ' wide' : '');
+    a.className = 'card m-' + q.mood + ((q.wide || q.text.length > 170) ? ' wide' : '');
     a.dataset.mood = q.mood;
 
     var tag = document.createElement('span');
@@ -206,7 +230,8 @@
       var bl = document.createElement('span'); bl.className = 'block'; bl.setAttribute('aria-hidden', 'true'); a.appendChild(bl);
     }
 
-    var p = document.createElement('p'); p.className = 'q'; p.textContent = q.text; a.appendChild(p);
+    var p = document.createElement('p'); p.className = 'q' + (q.text.length > 190 ? ' xlong' : (q.text.length > 100 ? ' long' : '')); p.textContent = q.text; a.appendChild(p);
+    if (q.by) { var by = document.createElement('p'); by.className = 'by'; by.textContent = '— ' + q.by; a.appendChild(by); }
     if (q.sub) { var sp = document.createElement('p'); sp.className = 'sub'; sp.textContent = q.sub; a.appendChild(sp); }
 
     var foot = document.createElement('div'); foot.className = 'foot';
@@ -257,10 +282,10 @@
   var pool = QUOTES.filter(function (q) { return !q.special; });
   var dpool = shuffle(pool), di = 0, busy = false;
   function setCard(card, q) {
-    $('.pill', card).textContent = MOODS[q.mood];
+    $('.pill', card).textContent = MOODS[q.mood] + (q.by ? ' · ' + q.by : '');
     var p = $('.dq', card);
     p.textContent = q.text;
-    p.dataset.len = q.text.length > 105 ? 'l' : (q.text.length > 58 ? 'm' : 's');
+    p.dataset.len = q.text.length > 190 ? 'xl' : (q.text.length > 105 ? 'l' : (q.text.length > 58 ? 'm' : 's'));
     card._q = q;
   }
   function setK(card, k) { card.style.setProperty('--k', k); card.dataset.k = k; }
